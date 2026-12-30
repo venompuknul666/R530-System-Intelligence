@@ -3,6 +3,8 @@ name: Build R530 System Intelligence (Win7 x86)
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
 
