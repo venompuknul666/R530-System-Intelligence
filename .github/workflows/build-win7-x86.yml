@@ -1,0 +1,63 @@
+name: Build R530 System Intelligence (Win7 x86)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install MinGW-w64 i686 and packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-i686 binutils-mingw-w64-i686 zip python3
+          i686-w64-mingw32-g++ --version
+          i686-w64-mingw32-windres --version
+      - name: Static project checks
+        run: python3 tools/verify_project.py
+      - name: Run portable C++11 logic tests
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Werror tests/test_metrics_core.cpp -o build-metrics-test
+          ./build-metrics-test
+          g++ -std=c++11 -Wall -Wextra -Werror tests/test_diagnostics_core.cpp -o build-diagnostics-test
+          ./build-diagnostics-test
+      - name: Compile Windows 7 application manifest
+        run: |
+          mkdir -p build
+          i686-w64-mingw32-windres app.rc -O coff -o build/app-res.o
+      - name: Build Windows 7 x86 executable
+        run: |
+          i686-w64-mingw32-g++ -std=c++11 -O2 -Wall -Wextra -finput-charset=UTF-8 -municode -mwindows \
+            -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 -DPSAPI_VERSION=1 -DUNICODE -D_UNICODE \
+            -static -static-libgcc -static-libstdc++ \
+            src/main.cpp build/app-res.o -o build/R530-System-Intelligence-x86.exe \
+            -lcomctl32 -lpdh -lpsapi -lpowrprof -lshell32 -lole32 -loleaut32 -ladvapi32 -luser32 -lgdi32
+      - name: Verify PE architecture and package outputs
+        run: |
+          file build/R530-System-Intelligence-x86.exe
+          i686-w64-mingw32-objdump -f build/R530-System-Intelligence-x86.exe | tee build/pe-info.txt
+          grep -q 'architecture: i386' build/pe-info.txt
+          mkdir -p build/package
+          cp build/R530-System-Intelligence-x86.exe README-RU.md ARCHITECTURE-RU.md ИНСТРУКЦИЯ-ПО-ДИАГНОСТИКЕ.md CHANGELOG.md build/package/
+          (cd build/package && sha256sum R530-System-Intelligence-x86.exe > SHA256.txt && zip -qr ../R530-System-Intelligence-Win7-x86.zip .)
+          sha256sum build/R530-System-Intelligence-x86.exe > build/R530-System-Intelligence-x86.exe.sha256
+      - name: Upload executable and portable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: R530-System-Intelligence-Win7-x86
+          path: |
+            build/R530-System-Intelligence-x86.exe
+            build/R530-System-Intelligence-x86.exe.sha256
+            build/R530-System-Intelligence-Win7-x86.zip
+            build/pe-info.txt
+          if-no-files-found: error
+          retention-days: 30
