@@ -15,6 +15,14 @@
 #include <tlhelp32.h>
 #include <psapi.h>
 #include <pdh.h>
+
+// MinGW-w64 headers may omit these documented PDH status constants.
+#ifndef PDH_CSTATUS_VALID_DATA
+#define PDH_CSTATUS_VALID_DATA ((DWORD)0x00000000L)
+#endif
+#ifndef PDH_CSTATUS_NEW_DATA
+#define PDH_CSTATUS_NEW_DATA ((DWORD)0x00000001L)
+#endif
 #include <powrprof.h>
 #include <shlobj.h>
 #include <shellapi.h>
