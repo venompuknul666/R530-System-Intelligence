@@ -1,0 +1,43 @@
+R530 System Intelligence 0.4.0-alpha — final source audit
+Date: 2026-12-30
+
+Base: user-supplied R530-System-Intelligence-0.3.1-alpha-source.zip
+
+Source modules retained and expanded:
+- CPU/system/per-core/process/thread sampling; CPU per-process values are normalized to one logical CPU.
+- SMART ATA attribute and threshold pages with checksum validation, raw-value retention, threshold analysis and storage failure prediction.
+- ACPI thermal zone reporting and optional NVIDIA NVAPI GPU temperature/utilization.
+- Bounded ETW DPC/ISR capture and best-effort mapping of routine addresses into loaded .sys image ranges.
+- Browser process-family aggregation (not browser tab-level CPU attribution).
+- Active power plan and read-only CPU min/max AC/DC + System Cooling Policy diagnostics; manual Balanced plan change remains confirmation-based. No CPU/cooling PowerWrite calls are present.
+- Existing recovery ledger, conservative adaptive priority logic, manual priority/affinity controls and CSV rotation.
+
+Static feature audit: PASS
+- C++ delimiter/literal balance.
+- Required source, tests, manifest, documentation and build files present.
+- Win7 x86 manifest/API target and version alignment.
+- SMART request/parsing/checksum/threshold and multi-disk paths present.
+- ACPI WMI and dynamic NVAPI source paths present, with NVAPI init/unload lifecycle guard.
+- ETW DPC/ISR start, parse, driver mapping, bounded capture, retry-based stop and process-exit wait present.
+- CPU min/max AC/DC and cooling policy queries present; no PowerWrite calls used for those settings.
+- Browser process-family heuristics and prior process/thread diagnostics present.
+- CSV schemas checked: system-log-v3 27 columns (old system-log-v2 preserved by using a new filename), process 11, thread 5, SMART summary 12, SMART attributes 11.
+- Local BAT and GitHub Actions target i686 Win7 APIs, include manifest resources, run both portable test suites, link COM and perform PE i386 verification after build.
+
+Portable test audit: PASS
+- GCC 14.2.0 and Clang 17.0.0; C++11; -O0 and -O2; -Wall -Wextra -Werror -pedantic.
+- Both metrics and diagnostics test executables ran successfully.
+- Both test suites passed AddressSanitizer + UndefinedBehaviorSanitizer with leak detection.
+- app.manifest XML, GitHub workflow YAML structure and embedded shell-script syntax checked.
+- Python static checker bytecode compilation passed.
+
+Build/runtime status: NOT VERIFIED
+- No MinGW-w64 i686 compiler or Windows SDK headers available here; apt package index update timed out.
+- No EXE/PE file exists in this deliverable; no actual Win32 link step completed.
+- No Windows 7 SP1 x86 runtime or Samsung NP-R530 device validation was possible.
+- Hardware-specific SMART, ACPI, NVAPI and ETW behavior remains conditional and requires testing on the target machine.
+
+Conclusion:
+The source package passes portable helper/static checks. It is not yet a verified Windows executable. Do not treat this report as proof of Win32 compilation or hardware functionality.
+PASS: final GCC/Clang O0/O2 tests, ASan/UBSan tests, XML/YAML and workflow shell syntax
+NOTE: no MinGW i686 toolchain / Windows headers; Win32 EXE and Windows 7 runtime are not verified.

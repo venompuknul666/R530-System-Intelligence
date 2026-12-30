@@ -1,0 +1,50 @@
+PASS: delimiters and literals are balanced
+PASS: required project files exist
+PASS: app.manifest XML parses
+PASS: SMART predictive failure query
+PASS: SMART unsupported state is explicit
+PASS: Windows 7 API target
+PASS: system CPU sampling
+PASS: system CPU validity guard
+PASS: frequency validity guard
+PASS: per-core PDH sampling
+PASS: process CPU sampling
+PASS: shared CPU metrics implementation
+PASS: adaptive safety gate
+PASS: mode switch restores old automatic boost
+PASS: private commit for Win7
+PASS: process I/O counters
+PASS: active process thread snapshot
+PASS: thread CPU times
+PASS: thread CPU log
+PASS: thread log header
+PASS: frequency/thermal-limit query
+PASS: crash recovery ledger
+PASS: preserve unresolved recovery rows
+PASS: recovery read failure does not delete data
+PASS: single-instance guard
+PASS: process creation-time guard
+PASS: no Realtime auto-boost
+PASS: 3-second low-impact polling
+PASS: UTF-8 BOM for CSV
+PASS: invalid metrics are represented explicitly
+PASS: process CPU requires two samples
+PASS: process I/O rate requires two samples
+PASS: foreground identity resets adaptive sample count
+PASS: adaptive memory guard
+PASS: browser process aggregation
+PASS: browser renderer candidate
+PASS: browser foreground owner tracking
+PASS: adaptive respects manual priority changes
+PASS: retry recovery from Restore button
+PASS: recovery state resynchronized after retry
+PASS: game foreground analysis
+PASS: single-process browser name matching
+PASS: CSV rotation
+PASS: CSV rotation header restoration
+PASS: process CPU uses one-core normalization
+PASS: CSV header field counts and UI columns
+PASS: Adaptive Engine excludes High/Realtime priority
+PASS: local and GitHub builds target Win7 x86 and link the manifest resource
+NOTE: portable C++ logic tests are in tests/test_metrics_core.cpp; run with a host C++11 compiler
+NOTE: these are static checks only; MinGW compile and Windows 7 runtime tests remain separate

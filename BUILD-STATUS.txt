@@ -1,0 +1,17 @@
+R530 System Intelligence 0.4.0-alpha
+
+Project status: SOURCE UPDATED; NO WINDOWS EXE CLAIMED.
+
+Implemented in source:
+- ATA SMART attribute/threshold page read, checksum validation, raw attribute export and independent storage failure prediction.
+- ACPI thermal-zone sampling and conditional NVIDIA NVAPI GPU utilization/temperature sampling.
+- Bounded ETW DPC/ISR capture with loaded-driver address mapping, retry-based stop and CSV report.
+- AC/DC CPU min/max and Active/Passive cooling-policy readout from the active power plan; no writes to these settings.
+- Browser process-family aggregation, manual Balanced plan switching and existing process/thread monitoring.
+
+Build state:
+- Local Windows 7 x86 compilation was not executed in this Linux container because MinGW-w64 i686 and Windows headers are unavailable.
+- No PE32 executable was produced or architecture-inspected here.
+- GitHub Actions workflow is configured but has not been run against a user-provided repository.
+
+The project remains alpha until CI produces a PE32 i386 executable and it passes runtime tests on Windows 7 SP1 x86. ETW/SMART/NVAPI features also require validation against the actual drivers and hardware.

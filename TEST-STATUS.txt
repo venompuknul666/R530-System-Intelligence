@@ -1,0 +1,26 @@
+R530 System Intelligence 0.4.0-alpha — validation status
+Date: 2026-12-30
+
+PASS locally (portable/static):
+- tools/verify_project.py: source feature checks, balanced C++ delimiters/literals, required files, 27-column system CSV schema, SMART/ETW/power-profile checks, build-script checks and documentation checks.
+- tests/test_metrics_core.cpp compiled and ran with GCC 14.2.0 and Clang 17.0.0, C++11, at -O0 and -O2, with -Wall -Wextra -Werror -pedantic.
+- tests/test_diagnostics_core.cpp compiled and ran with GCC 14.2.0 and Clang 17.0.0, C++11, at -O0 and -O2, with -Wall -Wextra -Werror -pedantic.
+- Both portable test suites passed GCC AddressSanitizer + UndefinedBehaviorSanitizer runs with leak detection enabled.
+- tools/verify_project.py passed Python bytecode syntax compilation.
+- app.manifest parsed as XML; x86 identity and 0.4.0.0 version verified.
+- GitHub Actions YAML parsed and required job/trigger structure was checked.
+- Each inline GitHub Actions shell script passed `bash -n` syntax checking.
+- Project version consistency and absence of TODO/FIXME placeholders in src/tests were checked.
+- ZIP integrity and SHA-256 are checked again after packaging; extracted-archive tests are performed separately.
+
+NOT RUN / NOT CLAIMED:
+- Full Win32 GUI compilation with MinGW-w64 i686: no cross-compiler/Windows headers are available in this environment. An attempt to update the system package index timed out; no toolchain was installed.
+- PE32 machine/architecture inspection of a produced executable: no executable was produced.
+- Runtime test on Windows 7 SP1 x86 or Samsung NP-R530.
+- SMART ATA IOCTL success on the laptop's actual ICH9-M/AHCI storage path.
+- ACPI thermal zone validity / whether any returned zone maps to CPU temperature.
+- NVIDIA NVAPI interface support on the installed GeForce 310M driver.
+- ETW capture, privilege behavior, DPC/ISR payloads, and driver address mapping on the target Windows installation.
+- Actual active power-plan values returned by the target laptop's Windows 7 power policy.
+
+Portable helper tests do not prove that the Windows GUI compiles or that optional hardware sources are supported. Run the GitHub Actions workflow or local build script, then verify the EXE on Windows 7 SP1 x86. ETW generally requires Run as administrator.
